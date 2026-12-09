@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembuat Link Tamu — Janur Digital</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../tema/jawa.css">
+<style>
+.wrap{text-align:left}
+.row{border:1px solid var(--line);border-radius:3px;padding:12px;display:grid;gap:8px}
+.row b{font-weight:500}
+.row .link{font-size:.8rem;color:var(--muted);word-break:break-all}
+.row .btns{justify-content:flex-start;margin-top:0}
+.row.done{opacity:.5}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section style="text-align:left">
+    <h2>Link Tamu</h2>
+    <form id="f" onsubmit="return false">
+      <label>Link undangan <input id="url" placeholder="https://janurdigital.github.io/agung-resa/"></label>
+      <label>Nama tamu (satu per baris) <textarea id="names" placeholder="Bapak Budi Santoso&#10;Ibu Sri"></textarea></label>
+      <label>Pesan WA ({nama} dan {link} terisi otomatis)
+        <textarea id="tpl">Assalamu'alaikum {nama},
+
+Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami.
+
+Info lengkap undangan:
+{link}
+
+Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</textarea>
+      </label>
+      <div class="btns" style="justify-content:flex-start"><button class="btn" id="go" type="button">Buat Link</button></div>
+    </form>
+  </section>
+  <div id="out" style="display:grid;gap:10px"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const KEY = "jd-linktamu";
+try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); ["url","names","tpl"].forEach(k => { if (s[k]) $(k).value = s[k]; }); } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({url:$("url").value,names:$("names").value,tpl:$("tpl").value})); } catch (e) {} }
+function build(){
+  save();
+  const base = $("url").value.trim().split("#")[0];
+  const names = $("names").value.split("\n").map(s => s.trim()).filter(Boolean);
+  $("out").innerHTML = "";
+  names.forEach(n => {
+    const link = base + "#" + encodeURIComponent(n.replace(/\s+/g, "-"));
+    const msg = $("tpl").value.replaceAll("{nama}", n).replaceAll("{link}", link);
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = '<b></b><span class="link"></span><div class="btns"><a class="btn" target="_blank" rel="noopener">Kirim WA</a><button class="btn ghost" type="button">Salin Pesan</button></div>';
+    row.querySelector("b").textContent = n;
+    row.querySelector(".link").textContent = link;
+    const a = row.querySelector("a");
+    a.href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    a.onclick = () => row.classList.add("done");
+    row.querySelector("button").onclick = async e => {
+      try { await navigator.clipboard.writeText(msg); e.target.textContent = "Tersalin"; row.classList.add("done"); }
+      catch (err) { e.target.textContent = "Gagal menyalin"; }
+    };
+    $("out").append(row);
+  });
+}
+$("go").onclick = build;
+</script>
+</body>
+</html>
