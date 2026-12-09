@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesan Undangan — Janur Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tema/jawa.css">
+<style>
+section{text-align:left}
+section h2{margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}}
+.pk{display:grid;gap:10px;margin-top:12px}
+.pk label{flex-direction:row;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:3px;padding:12px;cursor:pointer;color:var(--ivory);letter-spacing:0;font-size:.95rem}
+.pk input{width:auto}
+.pk b{margin-left:auto;color:var(--gold-soft);font-weight:500}
+.req::after{content:" *";color:var(--gold)}
+.err{color:#f0a58f;font-size:.85rem;min-height:1.2em}
+iframe{width:100%;height:640px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.total{font-family:var(--font-display);font-size:2rem;color:var(--gold-soft);text-align:center}
+.qris{display:block;width:100%;max-width:280px;margin:12px auto;background:#fff;border-radius:4px;padding:8px}
+#pay{display:none}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}
+legend{font-family:var(--font-display);font-size:1.2rem;color:var(--gold-soft);margin-bottom:6px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section style="text-align:center">
+    <p class="eyebrow">Janur Digital</p>
+    <h2>Pesan Undangan</h2>
+    <p class="hint">Isi data, tekan "Lihat Pratinjau", lalu kirim pesanan. Kolom bertanda * wajib diisi.</p>
+  </section>
+
+  <form id="f" novalidate>
+  <section>
+    <h2>1. Paket</h2>
+    <div class="pk" id="pk"></div>
+  </section>
+
+  <section>
+    <h2>2. Pemesan</h2>
+    <fieldset>
+      <label class="req">Nama pemesan <input name="pemesan" required></label>
+      <label class="req">No. WhatsApp pemesan <input name="waPemesan" inputmode="tel" placeholder="08xxxxxxxxxx" required></label>
+    </fieldset>
+  </section>
+
+  <section>
+    <h2>3. Mempelai</h2>
+    <fieldset>
+      <legend>Mempelai Pria</legend>
+      <div class="grid2">
+        <label class="req">Nama panggilan <input name="p_panggilan" required></label>
+        <label class="req">Nama lengkap &amp; gelar <input name="p_lengkap" required></label>
+      </div>
+      <label>Anak ke- <input name="p_anak" value="Putra pertama"></label>
+      <div class="grid2">
+        <label class="req">Nama ayah <input name="p_ayah" placeholder="Bapak ..." required></label>
+        <label class="req">Nama ibu <input name="p_ibu" placeholder="Ibu ..." required></label>
+      </div>
+    </fieldset>
+    <fieldset style="margin-top:22px">
+      <legend>Mempelai Wanita</legend>
+      <div class="grid2">
+        <label class="req">Nama panggilan <input name="w_panggilan" required></label>
+        <label class="req">Nama lengkap &amp; gelar <input name="w_lengkap" required></label>
+      </div>
+      <label>Anak ke- <input name="w_anak" value="Putri pertama"></label>
+      <div class="grid2">
+        <label class="req">Nama ayah <input name="w_ayah" placeholder="Bapak ..." required></label>
+        <label class="req">Nama ibu <input name="w_ibu" placeholder="Ibu ..." required></label>
+      </div>
+      <label>Urutan nama di undangan
+        <select name="urutan"><option value="pria">Pria dulu</option><option value="wanita">Wanita dulu</option></select>
+      </label>
+      <label>Gaya pembuka
+        <select name="gaya"><option value="islami">Islami (salam + QS. Ar-Rum: 21)</option><option value="umum">Umum</option></select>
+      </label>
+    </fieldset>
+  </section>
+
+  <section>
+    <h2>4. Acara</h2>
+    <fieldset>
+      <legend>Akad / Pemberkatan</legend>
+      <label>Nama acara <input name="a1_nama" value="Akad Nikah"></label>
+      <div class="grid2">
+        <label class="req">Tanggal <input type="date" name="a1_tgl" required></label>
+        <label class="req">Jam mulai <input type="time" name="a1_mulai" required></label>
+      </div>
+      <label>Jam selesai (kosongkan = "selesai") <input type="time" name="a1_selesai"></label>
+      <label class="req">Tempat <input name="a1_tempat" placeholder="Masjid / Gedung / Kediaman ..." required></label>
+      <label class="req">Alamat <input name="a1_alamat" required></label>
+      <label>Link Google Maps (opsional) <input name="a1_maps" inputmode="url"></label>
+    </fieldset>
+    <fieldset style="margin-top:22px">
+      <legend>Resepsi (kosongkan jika tidak ada)</legend>
+      <label>Nama acara <input name="a2_nama" value="Resepsi"></label>
+      <div class="grid2">
+        <label>Tanggal <input type="date" name="a2_tgl"></label>
+        <label>Jam mulai <input type="time" name="a2_mulai"></label>
+      </div>
+      <label>Jam selesai <input type="time" name="a2_selesai"></label>
+      <label>Tempat <input name="a2_tempat"></label>
+      <label>Alamat <input name="a2_alamat"></label>
+      <label>Link Google Maps (opsional) <input name="a2_maps" inputmode="url"></label>
+    </fieldset>
+  </section>
+
+  <section>
+    <h2>5. Konfirmasi &amp; Amplop</h2>
+    <fieldset>
+      <label>No. WA penerima konfirmasi kehadiran <input name="rsvp" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
+      <div class="grid2">
+        <label>Bank / e-wallet 1 <input name="b1_bank"></label>
+        <label>No. rekening 1 <input name="b1_no" inputmode="numeric"></label>
+      </div>
+      <label>Atas nama 1 <input name="b1_nama"></label>
+      <div class="grid2">
+        <label>Bank / e-wallet 2 <input name="b2_bank"></label>
+        <label>No. rekening 2 <input name="b2_no" inputmode="numeric"></label>
+      </div>
+      <label>Atas nama 2 <input name="b2_nama"></label>
+      <label>Alamat kirim kado (opsional) <textarea name="kado"></textarea></label>
+      <label>Catatan (opsional) <textarea name="catatan" placeholder="Foto &amp; musik dikirim lewat chat WhatsApp setelah pesan"></textarea></label>
+    </fieldset>
+  </section>
+
+  <section style="text-align:center">
+    <p class="err" id="err" role="alert"></p>
+    <div class="btns">
+      <button class="btn ghost" type="button" id="prevBtn">Lihat Pratinjau</button>
+      <button class="btn" type="submit">Kirim Pesanan</button>
+    </div>
+  </section>
+  </form>
+
+  <section id="prevBox" hidden>
+    <h2>Pratinjau</h2>
+    <p class="hint">Foto &amp; musik dipasang setelah dikirim lewat WhatsApp.</p>
+    <iframe id="prev" title="Pratinjau undangan"></iframe>
+  </section>
+
+  <section id="pay" style="text-align:center">
+    <h2>Pembayaran</h2>
+    <p class="hint">Bayar tepat sesuai nominal (3 digit terakhir adalah kode pesananmu):</p>
+    <p class="total" id="total"></p>
+    <img class="qris" src="../qris.png" alt="QRIS Janur Digital" onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'hint',textContent:'Kode QRIS akan dikirim lewat WhatsApp.'}))">
+    <p class="hint">Setelah bayar, kirim bukti pembayaran ke chat WhatsApp yang barusan terbuka. Undangan jadi maksimal 1×24 jam setelah pembayaran terkonfirmasi.</p>
+    <div class="btns"><a class="btn" id="waAgain" target="_blank" rel="noopener">Buka WhatsApp Lagi</a></div>
+  </section>
+</main>
+<script src="../tema/paket.js"></script>
+<script>
+const f = document.getElementById("f");
+const $ = id => document.getElementById(id);
+const v = n => (f.elements[n]?.value || "").trim();
+const KEY = "jd-order";
+const sel = new URLSearchParams(location.search).get("paket") || "premium";
+
+$("pk").innerHTML = JD.paket.map(p => `
+  <label><input type="radio" name="paket" value="${p.id}" ${p.id === sel ? "checked" : ""}> ${p.nama}
+  <b>${JD.rupiah(p.harga - JD.promo)}</b></label>`).join("");
+
+// simpan draf di HP pemesan
+try { const d = JSON.parse(localStorage.getItem(KEY) || "{}");
+  Object.entries(d).forEach(([k, val]) => { const el = f.elements[k]; if (el && !el.length && k !== "paket") el.value = val; }); } catch (e) {}
+f.addEventListener("input", () => { try {
+  const d = {}; [...f.elements].forEach(el => { if (el.name && el.type !== "radio") d[el.name] = el.value; });
+  localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} });
+
+const wa62 = s => { s = s.replace(/\D/g, ""); return s.startsWith("0") ? "62" + s.slice(1) : s; };
+
+function buildData() {
+  const islami = v("gaya") === "islami";
+  const acara = [{ nama: v("a1_nama") || "Akad Nikah", tanggal: v("a1_tgl"), mulai: v("a1_mulai"), selesai: v("a1_selesai"),
+    tempat: v("a1_tempat"), alamat: v("a1_alamat"), maps: v("a1_maps") }];
+  if (v("a2_tgl") && v("a2_mulai")) acara.push({ nama: v("a2_nama") || "Resepsi", tanggal: v("a2_tgl"), mulai: v("a2_mulai"),
+    selesai: v("a2_selesai"), tempat: v("a2_tempat") || v("a1_tempat"), alamat: v("a2_alamat") || v("a1_alamat"), maps: v("a2_maps") });
+  const amplop = [1, 2].filter(i => v(`b${i}_no`)).map(i => ({ bank: v(`b${i}_bank`), nomor: v(`b${i}_no`), nama: v(`b${i}_nama`) }));
+  const p = x => ({ panggilan: v(x + "_panggilan"), lengkap: v(x + "_lengkap"), anak: v(x + "_anak"), ayah: v(x + "_ayah"), ibu: v(x + "_ibu"), foto: "" });
+  return {
+    contoh: false, wanitaDulu: v("urutan") === "wanita", pria: p("p"), wanita: p("w"),
+    salam: islami ? "Assalamu'alaikum Warahmatullahi Wabarakatuh" : "",
+    kutipan: islami ? { teks: "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.", sumber: "QS. Ar-Rum: 21" } : { teks: "", sumber: "" },
+    pembuka: islami ? "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami. Merupakan suatu kehormatan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu."
+      : "Dengan penuh sukacita, kami bermaksud menyelenggarakan pernikahan putra-putri kami. Merupakan suatu kehormatan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.",
+    zona: "WIB", acara, fotoSampul: "", galeri: [], musik: "",
+    rsvpWA: v("rsvp") ? wa62(v("rsvp")) : "", amplop, alamatKado: v("kado"),
+    penutup: "Atas kehadiran dan doa restunya, kami ucapkan terima kasih.",
+    salamPenutup: islami ? "Wassalamu'alaikum Warahmatullahi Wabarakatuh" : ""
+  };
+}
+
+function check() {
+  const bad = [...f.querySelectorAll("[required]")].filter(el => !el.value.trim());
+  if (bad.length) { $("err").textContent = "Masih ada kolom wajib yang kosong."; bad[0].focus(); return false; }
+  $("err").textContent = ""; return true;
+}
+
+function preview() {
+  if (!check()) return;
+  const D = buildData();
+  const base = location.origin;
+  $("prev").srcdoc = `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${base}/tema/jawa.css"></head><body>
+<script>window.DATA=${JSON.stringify(D).replace(/</g, "\\u003c")};<\/script><script src="${base}/tema/undangan.js"><\/script></body></html>`;
+  $("prevBox").hidden = false;
+  $("prevBox").scrollIntoView({ behavior: "smooth" });
+}
+$("prevBtn").onclick = preview;
+
+f.onsubmit = e => {
+  e.preventDefault();
+  if (!check()) return;
+  const D = buildData();
+  const pk = JD.paket.find(p => p.id === (f.querySelector("[name=paket]:checked")?.value)) || JD.paket[1];
+  const kode = Math.floor(Math.random() * 89) + 11;
+  const total = pk.harga - JD.promo + kode;
+  const json = JSON.stringify(D);
+  const b64 = btoa(unescape(encodeURIComponent(json)));
+  const A = D.wanitaDulu ? D.wanita : D.pria, B = D.wanitaDulu ? D.pria : D.wanita;
+  const msg =
+`*PESANAN BARU — Janur Digital*
+Paket: ${pk.nama}
+Total bayar: ${JD.rupiah(total)} (kode ${kode})
+Pemesan: ${v("pemesan")} (${v("waPemesan")})
+Mempelai: ${A.panggilan} & ${B.panggilan}
+Acara: ${D.acara[0].tanggal} ${D.acara[0].mulai} di ${D.acara[0].tempat}
+Catatan: ${v("catatan") || "-"}
+
+Saya akan kirim bukti bayar${pk.id === "basic" ? "" : ", foto & musik"} di chat ini.
+
+KODE DATA (jangan diubah):
+JD1:${b64}`;
+  const url = "https://wa.me/" + JD.wa + "?text=" + encodeURIComponent(msg);
+  $("total").textContent = JD.rupiah(total);
+  $("waAgain").href = url;
+  $("pay").style.display = "block";
+  window.open(url, "_blank");
+  $("pay").scrollIntoView({ behavior: "smooth" });
+};
+</script>
+</body>
+</html>
