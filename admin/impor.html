@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impor Pesanan — Janur Digital</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../tema/jawa.css">
+<style>section{text-align:left} pre{white-space:pre-wrap;word-break:break-all;font-size:.75rem;background:rgba(0,0,0,.25);padding:10px;border-radius:3px;max-height:220px;overflow:auto}</style>
+</head>
+<body>
+<main class="wrap">
+  <section>
+    <h2>Impor Pesanan</h2>
+    <p class="hint">Tempel seluruh pesan "PESANAN BARU" dari WhatsApp, lalu tekan Proses.</p>
+    <form onsubmit="return false" style="margin-top:12px">
+      <label>Pesan WhatsApp <textarea id="in" style="min-height:140px"></textarea></label>
+      <label>Nama folder (otomatis, boleh diubah) <input id="slug"></label>
+      <div class="btns" style="justify-content:flex-start"><button class="btn" type="button" id="go">Proses</button></div>
+      <p class="toast" id="msg" role="status"></p>
+    </form>
+  </section>
+  <section id="out" hidden>
+    <h2>Langkah Terbit</h2>
+    <ol class="hint" style="display:grid;gap:10px;padding-left:18px">
+      <li>Tekan tombol 1 → di GitHub tekan <b>Commit changes</b>.</li>
+      <li>Tekan tombol 2 → <b>Commit changes</b>.</li>
+      <li>Tunggu ±1 menit, buka link undangan.</li>
+      <li>Foto/musik: upload ke folder yang sama, lalu edit <code>data.js</code> (fotoSampul, galeri, musik).</li>
+    </ol>
+    <div class="btns" style="justify-content:flex-start">
+      <a class="btn" id="b1" target="_blank" rel="noopener">1. Buat index.html</a>
+      <a class="btn" id="b2" target="_blank" rel="noopener">2. Buat data.js</a>
+    </div>
+    <div class="btns" style="justify-content:flex-start">
+      <a class="btn ghost" id="b3" target="_blank" rel="noopener">Buka undangan</a>
+      <a class="btn ghost" id="b4" target="_blank" rel="noopener">Buat link tamu</a>
+      <button class="btn ghost" type="button" id="cp">Salin data.js</button>
+    </div>
+    <pre id="code"></pre>
+  </section>
+</main>
+<script>
+const REPO = "https://github.com/janurdigital/janurdigital.github.io";
+const SITE = "https://janurdigital.github.io";
+const $ = id => document.getElementById(id);
+const STUB = `<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Pernikahan</title>
+<meta property="og:title" content="Undangan Pernikahan">
+<meta property="og:description" content="Kami mengundang Anda untuk hadir di hari bahagia kami.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tema/jawa.css">
+</head>
+<body>
+<script src="data.js"><\/script>
+<script src="../tema/undangan.js"><\/script>
+</body>
+</html>
+`;
+let D = null;
+const slugify = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+$("go").onclick = () => {
+  const m = $("in").value.match(/JD1:([A-Za-z0-9+/=\s]+)/);
+  if (!m) { $("msg").textContent = "Kode data tidak ditemukan. Pastikan pesan ditempel utuh."; return; }
+  try { D = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s/g, ""))))); }
+  catch (e) { $("msg").textContent = "Kode data rusak. Minta pemesan kirim ulang dari halaman order."; return; }
+  const A = D.wanitaDulu ? D.wanita : D.pria, B = D.wanitaDulu ? D.pria : D.wanita;
+  if (!$("slug").value) $("slug").value = slugify(A.panggilan + "-" + B.panggilan);
+  render();
+};
+$("slug").oninput = () => D && render();
+function render() {
+  const slug = slugify($("slug").value) || "undangan";
+  const js = "/* DATA UNDANGAN — dibuat otomatis dari halaman order */\nwindow.DATA = " + JSON.stringify(D, null, 2) + ";\n";
+  $("code").textContent = js;
+  $("b1").href = `${REPO}/new/main?filename=${encodeURIComponent(slug + "/index.html")}&value=${encodeURIComponent(STUB)}`;
+  $("b2").href = `${REPO}/new/main?filename=${encodeURIComponent(slug + "/data.js")}&value=${encodeURIComponent(js)}`;
+  $("b3").href = `${SITE}/${slug}/`;
+  $("b4").href = `${SITE}/admin/link-tamu.html`;
+  $("cp").onclick = async () => { try { await navigator.clipboard.writeText(js); $("cp").textContent = "Tersalin"; } catch (e) {} };
+  $("out").hidden = false;
+  $("msg").textContent = "Data terbaca.";
+}
+</script>
+</body>
+</html>
