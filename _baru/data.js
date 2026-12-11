@@ -2,6 +2,7 @@
    Aturan: jangan hapus tanda kutip, koma, atau kurung. Kolom yang tidak dipakai biarkan "" (kosong). */
 window.DATA = {
   contoh: false,
+  tema: "jawa",                 // "jawa" / "modern"
 
   wanitaDulu: false,            // true = nama wanita ditulis duluan
   pria: {
