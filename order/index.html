@@ -39,6 +39,10 @@ legend{font-family:var(--font-display);font-size:1.2rem;color:var(--gold-soft);m
   <section>
     <h2>1. Paket</h2>
     <div class="pk" id="pk"></div>
+    <label style="margin-top:18px;text-align:left">Tema desain
+      <select name="tema" id="tema"></select>
+    </label>
+    <p class="hint" style="margin-top:8px"><a id="temaLink" style="color:inherit" target="_blank" rel="noopener">Lihat contoh tema ini</a></p>
   </section>
 
   <section>
@@ -166,6 +170,11 @@ $("pk").innerHTML = JD.paket.map(p => `
   <label><input type="radio" name="paket" value="${p.id}" ${p.id === sel ? "checked" : ""}> ${p.nama}
   <b>${JD.rupiah(p.harga - JD.promo)}</b></label>`).join("");
 
+const selTema = new URLSearchParams(location.search).get("tema");
+$("tema").innerHTML = JD.tema.map(t => `<option value="${t.id}" ${t.id === selTema ? "selected" : ""}>${t.nama}</option>`).join("");
+const temaLink = () => { const t = JD.tema.find(x => x.id === $("tema").value) || JD.tema[0]; $("temaLink").href = "../" + t.contoh; };
+$("tema").addEventListener("change", temaLink); temaLink();
+
 // simpan draf di HP pemesan
 try { const d = JSON.parse(localStorage.getItem(KEY) || "{}");
   Object.entries(d).forEach(([k, val]) => { const el = f.elements[k]; if (el && !el.length && k !== "paket") el.value = val; }); } catch (e) {}
@@ -184,7 +193,7 @@ function buildData() {
   const amplop = [1, 2].filter(i => v(`b${i}_no`)).map(i => ({ bank: v(`b${i}_bank`), nomor: v(`b${i}_no`), nama: v(`b${i}_nama`) }));
   const p = x => ({ panggilan: v(x + "_panggilan"), lengkap: v(x + "_lengkap"), anak: v(x + "_anak"), ayah: v(x + "_ayah"), ibu: v(x + "_ibu"), foto: "" });
   return {
-    contoh: false, wanitaDulu: v("urutan") === "wanita", pria: p("p"), wanita: p("w"),
+    contoh: false, tema: v("tema") || "jawa", wanitaDulu: v("urutan") === "wanita", pria: p("p"), wanita: p("w"),
     salam: islami ? "Assalamu'alaikum Warahmatullahi Wabarakatuh" : "",
     kutipan: islami ? { teks: "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.", sumber: "QS. Ar-Rum: 21" } : { teks: "", sumber: "" },
     pembuka: islami ? "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami. Merupakan suatu kehormatan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu."
@@ -228,6 +237,7 @@ f.onsubmit = e => {
   const msg =
 `*PESANAN BARU — Janur Digital*
 Paket: ${pk.nama}
+Tema: ${(JD.tema.find(t => t.id === D.tema) || JD.tema[0]).nama}
 Total bayar: ${JD.rupiah(total)} (kode ${kode})
 Pemesan: ${v("pemesan")} (${v("waPemesan")})
 Mempelai: ${A.panggilan} & ${B.panggilan}
