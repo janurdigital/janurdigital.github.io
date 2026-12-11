@@ -195,6 +195,7 @@ const BRAND = {
   if (D.musik) {
     audio = new Audio(D.musik);
     audio.loop = true;
+    audio.onerror = () => { if (musicBtn) musicBtn.remove(); }; // file musik belum ada / rusak: tombol disembunyikan
     musicBtn = document.createElement("button");
     musicBtn.className = "music";
     musicBtn.type = "button";
