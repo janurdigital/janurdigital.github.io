@@ -168,7 +168,7 @@ const BRAND = {
   const opening = document.createElement("div");
   opening.className = "opening";
   if (D.fotoSampul) {
-    opening.style.setProperty("--sampul", `url("${encodeURI(D.fotoSampul)}")`);
+    opening.style.setProperty("--sampul", `url("${new URL(D.fotoSampul, location.href).href}")`); // alamat penuh, bukan relatif ke folder tema
     opening.classList.add("has-photo");
   }
   opening.innerHTML = `
