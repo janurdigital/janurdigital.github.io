@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Janur Digital Undangan — Undangan Pernikahan Digital</title>
-<meta name="description" content="Undangan pernikahan digital bernuansa Jawa. Isi data, lihat hasilnya langsung, undangan siap disebar lewat WhatsApp.">
+<meta name="description" content="Undangan pernikahan digital tema Jawa Klasik &amp; Modern Minimalis. Isi data, lihat hasilnya langsung, undangan siap disebar lewat WhatsApp.">
 <meta property="og:title" content="Janur Digital Undangan">
-<meta property="og:description" content="Undangan pernikahan digital bernuansa Jawa, mulai Rp79.000.">
+<meta property="og:description" content="Undangan pernikahan digital tema Jawa Klasik & Modern Minimalis. Isi data, lihat hasilnya langsung, siap disebar lewat WhatsApp.">
+<meta property="og:image" content="https://janurdigital.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -17,6 +21,11 @@
 .price{font-family:var(--font-display);font-size:2.2rem;color:var(--gold-soft);line-height:1.1}
 .old{text-decoration:line-through;color:var(--muted);font-size:.9rem}
 .badge{display:inline-block;background:var(--gold);color:var(--bg);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.demos{display:grid;gap:10px;margin-top:18px}
+.demo{display:grid;gap:2px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:3px;color:var(--ivory);text-decoration:none}
+.demo b{font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--gold-soft)}
+.demo span{font-size:.82rem;color:var(--muted)}
+.demo:hover{border-color:var(--gold)}
 .steps{display:grid;gap:10px;text-align:left;counter-reset:s;margin-top:16px;padding:0;list-style:none}
 .steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px}
 .steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:.85rem}
@@ -27,10 +36,20 @@
   <section>
     <p class="eyebrow">Undangan Pernikahan Digital</p>
     <h1 class="script names" style="font-size:clamp(2.8rem,12vw,4rem)">Janur Digital</h1>
-    <p class="quote">Undangan pernikahan bernuansa Jawa. Isi data, lihat hasilnya langsung, siap disebar lewat WhatsApp.</p>
+    <p class="quote">Undangan pernikahan digital, tema Jawa Klasik &amp; Modern Minimalis. Isi data, lihat hasilnya langsung, siap disebar lewat WhatsApp.</p>
     <div class="btns">
-      <a class="btn ghost" href="contoh-jawa/#Bapak-Ibu-Tamu">Lihat Contoh</a>
+      <a class="btn ghost" href="#contoh">Lihat Contoh</a>
       <a class="btn" href="order/">Pesan Sekarang</a>
+    </div>
+  </section>
+
+  <section id="contoh">
+    <h2>Lihat Contoh</h2>
+    <p class="hint" style="margin-top:8px">Semua nama &amp; data di contoh adalah fiktif.</p>
+    <div class="demos">
+      <a class="demo" href="contoh-jawa/#Bapak-Ibu-Tamu"><b>Jawa Klasik</b><span>Paket Basic · tanpa foto</span></a>
+      <a class="demo" href="contoh-premium/#Bapak-Ibu-Tamu"><b>Jawa Klasik + Foto</b><span>Paket Premium · foto, galeri, musik</span></a>
+      <a class="demo" href="contoh-modern/#Bapak-Ibu-Tamu"><b>Modern Minimalis</b><span>Paket Basic · tanpa foto</span></a>
     </div>
   </section>
 
@@ -57,13 +76,13 @@
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 document.getElementById("paket").innerHTML = JD.paket.map(p => `
   <section>
-    ${p.laris ? '<span class="badge">Paling Laris</span>' : ""}
+    ${p.rekomendasi ? '<span class="badge">Rekomendasi</span>' : ""}
     <h2>${esc(p.nama)}</h2>
     ${JD.promo ? `<p class="old">${JD.rupiah(p.harga)}</p>` : ""}
     <p class="price">${JD.rupiah(p.harga - JD.promo)}</p>
     ${JD.promo ? `<p class="hint">${esc(JD.promoLabel)}</p>` : ""}
     <ul class="feat">${p.fitur.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-    <div class="btns"><a class="btn${p.laris ? "" : " ghost"}" href="order/?paket=${p.id}">Pilih ${esc(p.nama)}</a></div>
+    <div class="btns"><a class="btn${p.rekomendasi ? "" : " ghost"}" href="order/?paket=${p.id}">Pilih ${esc(p.nama)}</a></div>
   </section>`).join("");
 document.getElementById("waAsk").href = "https://wa.me/" + JD.wa + "?text=" + encodeURIComponent("Halo Janur Digital, saya mau tanya soal undangan digital");
 </script>
