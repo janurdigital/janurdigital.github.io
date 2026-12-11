@@ -11,6 +11,13 @@ const BRAND = {
   const D = window.DATA;
   if (!D) { document.body.textContent = "data.js tidak ditemukan."; return; }
 
+  // Tema: DATA.tema = "jawa" (bawaan) / "modern". File CSS diganti otomatis.
+  if (D.tema && /^[a-z0-9-]+$/.test(D.tema)) {
+    const css = document.querySelector('link[rel="stylesheet"][href*="tema/"]');
+    if (css) css.href = css.href.replace(/[a-z0-9-]+\.css(\?.*)?$/, D.tema + ".css");
+    document.documentElement.dataset.tema = D.tema;
+  }
+
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ZONA = { WIB: ["+07:00", "Asia/Jakarta"], WITA: ["+08:00", "Asia/Makassar"], WIT: ["+09:00", "Asia/Jayapura"] };
@@ -44,7 +51,7 @@ const BRAND = {
 
   const person = p => `
     <div class="person">
-      ${p.foto ? `<img class="foto" src="${esc(p.foto)}" alt="${esc(p.panggilan)}">` : ""}
+      ${p.foto ? `<img class="foto" src="${esc(p.foto)}" alt="${esc(p.panggilan)}" onerror="this.remove()">` : ""}
       <p class="script">${esc(p.panggilan)}</p>
       <p class="full">${esc(p.lengkap)}</p>
       <p class="parents">${esc(p.anak)} dari<br>${esc(p.ayah)} &amp; ${esc(p.ibu)}</p>
@@ -115,7 +122,7 @@ const BRAND = {
   ${(D.galeri || []).length ? `
   <section aria-label="Galeri">
     <h2>Galeri</h2>
-    <div class="galeri">${D.galeri.map(g => `<img src="${esc(g)}" alt="" loading="lazy">`).join("")}</div>
+    <div class="galeri">${D.galeri.map(g => `<img src="${esc(g)}" alt="" loading="lazy" onerror="const g=this.parentNode;this.remove();if(!g.children.length)g.closest('section').remove()">`).join("")}</div>
   </section>` : ""}
 
   ${D.rsvpWA ? `
@@ -160,8 +167,10 @@ const BRAND = {
   // Layar pembuka
   const opening = document.createElement("div");
   opening.className = "opening";
-  if (D.fotoSampul) opening.style.backgroundImage =
-    `linear-gradient(180deg,rgba(22,48,42,.55),rgba(22,48,42,.92)),url("${D.fotoSampul}")`;
+  if (D.fotoSampul) {
+    opening.style.setProperty("--sampul", `url("${encodeURI(D.fotoSampul)}")`);
+    opening.classList.add("has-photo");
+  }
   opening.innerHTML = `
     <div class="inner">
       <p class="eyebrow">Undangan Pernikahan</p>

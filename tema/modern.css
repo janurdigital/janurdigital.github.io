@@ -1,0 +1,111 @@
+/* Janur Digital Undangan — Tema Modern Minimalis (krem, hijau daun, aksen emas) */
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap");
+:root{
+  --bg:#f6f1e7;
+  --card:#fffdf8;
+  --ink:#1f3a30;
+  --leaf:#4f7a5a;
+  --gold:#b08d4a;
+  --muted:#6b7a71;
+  --line:rgba(31,58,48,.14);
+  --font-display:"DM Serif Display",Georgia,serif;
+  --font-body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+.wrap{max-width:540px;margin:0 auto;padding:20px 18px 96px;display:grid;gap:18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:40px 24px;text-align:center;box-shadow:0 1px 0 rgba(31,58,48,.04),0 12px 32px -18px rgba(31,58,48,.25)}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+h2{font-family:var(--font-display);font-size:2rem;color:var(--ink);line-height:1.15}
+h3{font-family:var(--font-display);font-size:1.4rem;color:var(--ink)}
+p{margin:0}
+.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--leaf)}
+.script{font-family:var(--font-display);color:var(--ink);font-weight:400}
+.ornament{display:block;margin:16px auto;width:120px;height:14px;color:var(--gold)}
+.hint{font-size:.84rem;color:var(--muted)}
+.sample{font-size:.75rem;font-weight:500;color:var(--card);background:var(--leaf);border-radius:999px;padding:7px 12px;text-align:center}
+
+/* Layar sampul */
+.opening{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;text-align:center;
+  background:radial-gradient(120% 80% at 50% 0%,#fffdf8 0%,var(--bg) 60%);transition:opacity .7s ease,visibility .7s}
+.opening.has-photo{background:linear-gradient(180deg,rgba(246,241,231,.15) 0%,rgba(246,241,231,.85) 55%,var(--bg) 100%),var(--sampul) center/cover no-repeat,var(--bg)}
+.opening.gone{opacity:0;visibility:hidden}
+.opening .inner{max-width:420px;display:grid;gap:6px}
+.names{font-size:clamp(2.9rem,12vw,4.2rem);line-height:1.02;margin:12px 0 4px;letter-spacing:-.01em}
+.amp{font-family:var(--font-display);font-style:italic;color:var(--gold);font-size:2rem;display:block;margin:4px 0}
+.date{font-size:.95rem;font-weight:500;letter-spacing:.32em;margin-top:10px;color:var(--leaf)}
+.guest{margin-top:24px;padding:18px;border-radius:16px;background:rgba(255,253,248,.8);border:1px solid var(--line)}
+.guest .to{font-size:.8rem;color:var(--muted)}
+.guest .name{font-family:var(--font-display);font-size:1.5rem;margin-top:4px}
+.guest .note{font-size:.7rem;color:var(--muted);margin-top:6px}
+
+/* Mempelai */
+.couple{display:grid;gap:26px;margin-top:28px}
+.foto{width:150px;height:190px;border-radius:999px 999px 18px 18px;object-fit:cover;display:block;margin:0 auto 14px;border:4px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.person .script{font-size:2.5rem;line-height:1.1}
+.person .full{font-weight:600;font-size:1rem;margin-top:6px}
+.person .parents{font-size:.88rem;color:var(--muted);margin-top:4px}
+.and{font-family:var(--font-display);font-style:italic;font-size:1.6rem;color:var(--gold)}
+.quote{font-size:1rem;max-width:40ch;margin:0 auto;color:var(--ink)}
+.src{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);margin-top:10px}
+
+/* Acara */
+.events{display:grid;gap:14px;margin-top:22px}
+.event{background:var(--bg);padding:24px 16px;border-radius:16px;display:grid;gap:6px}
+.event .day{font-weight:600}
+.event .time{font-variant-numeric:tabular-nums;color:var(--leaf)}
+.event .place{font-family:var(--font-display);font-size:1.25rem;margin-top:6px}
+.event .addr{color:var(--muted);font-size:.9rem}
+
+/* Hitung mundur */
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.cd{background:var(--ink);color:var(--card);border-radius:14px;padding:14px 4px}
+.cd b{display:block;font-family:var(--font-display);font-size:2rem;font-weight:400;font-variant-numeric:tabular-nums;line-height:1.1}
+.cd small{font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+
+/* Galeri */
+.galeri{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.galeri img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.galeri img:first-child{grid-column:1/-1;aspect-ratio:4/3}
+
+/* Tombol */
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .85rem/1 var(--font-body);letter-spacing:.02em;
+  padding:13px 20px;border-radius:999px;cursor:pointer;text-decoration:none;
+  background:var(--ink);color:var(--card);border:1px solid var(--ink);transition:background .2s,color .2s}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{background:var(--leaf);border-color:var(--leaf);color:var(--card)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Form */
+form{display:grid;gap:14px;text-align:left;margin-top:20px}
+label{font-size:.8rem;font-weight:600;color:var(--ink);display:grid;gap:6px}
+input,select,textarea{font:400 1rem/1.4 var(--font-body);color:var(--ink);background:var(--bg);
+  border:1px solid var(--line);border-radius:12px;padding:12px;width:100%}
+textarea{min-height:90px;resize:vertical}
+
+/* Amplop */
+.account{background:var(--bg);border-radius:16px;padding:20px;display:grid;gap:4px;margin-top:16px}
+.account .bank{font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--leaf)}
+.account .no{font-family:var(--font-display);font-size:1.7rem;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.account .an{font-size:.88rem;color:var(--muted)}
+.toast{font-size:.8rem;color:var(--leaf);min-height:1.2em;margin-top:6px}
+
+/* Musik */
+.music{position:fixed;right:16px;bottom:16px;z-index:10;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--ink);color:var(--card);cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.music svg{width:20px;height:20px}
+.music.on svg{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+footer{text-align:center;display:grid;gap:6px;padding-top:8px}
+footer .script{font-size:2.2rem}
+footer small{color:var(--muted);font-size:.78rem}
+.brand{margin-top:18px;font-size:.75rem;color:var(--muted)}
+.brand a{color:var(--leaf)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
